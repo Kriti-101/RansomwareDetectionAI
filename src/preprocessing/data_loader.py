@@ -1,6 +1,7 @@
 """
 Data loader for CIC-MalMem2022 dataset.
 Handles loading, validation, and train/test splitting.
+Realistic class imbalance: 95% benign / 5% malware.
 """
 
 import pandas as pd
@@ -40,8 +41,43 @@ def validate_data(df: pd.DataFrame) -> None:
     print(f"[validate_data] Class distribution:\n{df[TARGET_COL].value_counts()}")
 
 
+def create_class_imbalance(df: pd.DataFrame, malware_ratio: float = 0.05) -> pd.DataFrame:
+    """
+    Create realistic class imbalance: 95% benign / 5% malware.
+    Uses all available malware samples and oversamples benign to hit the ratio.
+
+    Args:
+        df:            Raw dataframe with 'Class' column.
+        malware_ratio: Fraction of final dataset that is malware (default 0.05 → 5 %).
+    """
+    df = df.copy()
+
+    benign  = df[df[TARGET_COL] == "Benign"]
+    malware = df[df[TARGET_COL] == "Malware"]
+
+    print(f"[create_imbalance] Original: {len(benign):,} benign, {len(malware):,} malware")
+
+    # Use all available malware; derive how many benign we need
+    n_malware = len(malware)
+    n_benign  = int(n_malware * (1 - malware_ratio) / malware_ratio)
+
+    # Cap benign at what's available (sample with replacement if needed)
+    replace = n_benign > len(benign)
+    benign_sampled = benign.sample(n=n_benign, replace=replace, random_state=RANDOM_STATE)
+
+    df_imbalanced = pd.concat([benign_sampled, malware], ignore_index=True)
+    df_imbalanced = df_imbalanced.sample(frac=1, random_state=RANDOM_STATE).reset_index(drop=True)
+
+    actual_ratio = malware.shape[0] / df_imbalanced.shape[0]
+    print(f"[create_imbalance] Final dataset: {len(df_imbalanced):,} total samples")
+    print(f"[create_imbalance]   Benign  : {n_benign:,}  ({1-actual_ratio:.1%})")
+    print(f"[create_imbalance]   Malware : {n_malware:,}  ({actual_ratio:.1%})")
+
+    return df_imbalanced
+
+
 def encode_labels(df: pd.DataFrame) -> pd.DataFrame:
-    """Encode Class column: Benign=0, Malware=1"""
+    """Encode Class column: Benign=0, Malware=1."""
     df = df.copy()
     df[TARGET_COL] = df[TARGET_COL].map({"Benign": 0, "Malware": 1})
     assert df[TARGET_COL].isnull().sum() == 0, "Encoding failed — unexpected label values"
@@ -52,28 +88,37 @@ def encode_labels(df: pd.DataFrame) -> pd.DataFrame:
 def split_features_target(df: pd.DataFrame):
     """Split into feature matrix X and label vector y."""
     df = df.drop(columns=DROP_COLS, errors="ignore")
-    X = df.drop(columns=[TARGET_COL])
-    y = df[TARGET_COL]
+    X  = df.drop(columns=[TARGET_COL])
+    y  = df[TARGET_COL]
     print(f"[split_features_target] X: {X.shape}, y: {y.shape}")
     return X, y
 
 
 def get_train_test_split(X: pd.DataFrame, y: pd.Series):
-    """Stratified 80/20 train-test split."""
+    """Stratified 80/20 train-test split (preserves class ratio)."""
     X_train, X_test, y_train, y_test = train_test_split(
         X, y,
         test_size=TEST_SIZE,
         random_state=RANDOM_STATE,
         stratify=y
     )
-    print(f"[get_train_test_split] Train: {X_train.shape[0]:,} | Test: {X_test.shape[0]:,}")
+    pos_train = y_train.sum()
+    pos_test  = y_test.sum()
+    print(f"[get_train_test_split] Train: {X_train.shape[0]:,} "
+          f"({pos_train} malware / {X_train.shape[0]-pos_train} benign)")
+    print(f"[get_train_test_split] Test : {X_test.shape[0]:,}  "
+          f"({pos_test} malware / {X_test.shape[0]-pos_test} benign)")
     return X_train, X_test, y_train, y_test
 
 
-def run_pipeline(csv_path: Path = RAW_CSV):
-    """Run full preprocessing pipeline and return splits."""
+def run_pipeline(csv_path: Path = RAW_CSV,
+                 create_imbalance: bool = True,
+                 malware_ratio: float = 0.05):
+    """Run full preprocessing pipeline and return train/test splits."""
     df = load_data(csv_path)
     validate_data(df)
+    if create_imbalance:
+        df = create_class_imbalance(df, malware_ratio=malware_ratio)
     df = encode_labels(df)
     X, y = split_features_target(df)
     X_train, X_test, y_train, y_test = get_train_test_split(X, y)
