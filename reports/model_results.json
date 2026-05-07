@@ -1,0 +1,38 @@
+[
+  {
+    "model": "XGBoost",
+    "accuracy": 99.9829,
+    "precision": 99.9829,
+    "recall": 99.9829,
+    "f1": 99.9829,
+    "roc_auc": 100.0,
+    "true_neg": 5859,
+    "false_pos": 1,
+    "false_neg": 1,
+    "true_pos": 5859
+  },
+  {
+    "model": "LightGBM",
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "roc_auc": 100.0,
+    "true_neg": 5860,
+    "false_pos": 0,
+    "false_neg": 0,
+    "true_pos": 5860
+  },
+  {
+    "model": "RandomForest",
+    "accuracy": 99.9915,
+    "precision": 99.9829,
+    "recall": 100.0,
+    "f1": 99.9915,
+    "roc_auc": 100.0,
+    "true_neg": 5859,
+    "false_pos": 1,
+    "false_neg": 0,
+    "true_pos": 5860
+  }
+]

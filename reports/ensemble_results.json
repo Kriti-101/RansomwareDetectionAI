@@ -1,0 +1,34 @@
+{
+  "XGBoost": {
+    "accuracy": 99.9829,
+    "precision": 99.9829,
+    "recall": 99.9829,
+    "f1": 99.9829,
+    "roc_auc": 100.0,
+    "mean_confidence": 99.9883
+  },
+  "LightGBM": {
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "roc_auc": 100.0,
+    "mean_confidence": 99.9992
+  },
+  "RandomForest": {
+    "accuracy": 99.9915,
+    "precision": 99.9829,
+    "recall": 100.0,
+    "f1": 99.9915,
+    "roc_auc": 100.0,
+    "mean_confidence": 99.9387
+  },
+  "Ensemble": {
+    "accuracy": 99.9915,
+    "precision": 99.9829,
+    "recall": 100.0,
+    "f1": 99.9915,
+    "roc_auc": 100.0,
+    "mean_confidence": 99.9726
+  }
+}

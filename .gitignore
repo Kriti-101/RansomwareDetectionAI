@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dataset (too large for GitHub)
+data/Obfuscated-MalMem2022.csv
+data/raw/
+data/processed/
+
+# Trained models (too large for GitHub)
+models/*.pkl
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports figures (optional — remove these lines if you want figures on GitHub)
+# reports/figures/

@@ -1,0 +1,154 @@
+{
+  "high_correlation_pairs": [
+    {
+      "feature_1": "handles.avg_handles_per_proc",
+      "feature_2": "pslist.avg_handlers",
+      "correlation": 0.9937
+    },
+    {
+      "feature_1": "pslist.avg_handlers",
+      "feature_2": "handles.nhandles",
+      "correlation": 0.9762
+    },
+    {
+      "feature_1": "handles.avg_handles_per_proc",
+      "feature_2": "handles.nhandles",
+      "correlation": 0.9722
+    },
+    {
+      "feature_1": "handles.nthread",
+      "feature_2": "handles.nevent",
+      "correlation": 0.9701
+    },
+    {
+      "feature_1": "handles.nevent",
+      "feature_2": "dlllist.ndlls",
+      "correlation": 0.966
+    },
+    {
+      "feature_1": "svcscan.nservices",
+      "feature_2": "svcscan.shared_process_services",
+      "correlation": 0.9552
+    },
+    {
+      "feature_1": "handles.nthread",
+      "feature_2": "dlllist.ndlls",
+      "correlation": 0.9412
+    },
+    {
+      "feature_1": "handles.nsemaphore",
+      "feature_2": "dlllist.ndlls",
+      "correlation": 0.933
+    },
+    {
+      "feature_1": "handles.nevent",
+      "feature_2": "handles.nsemaphore",
+      "correlation": 0.9086
+    },
+    {
+      "feature_1": "ldrmodules.not_in_init_avg",
+      "feature_2": "ldrmodules.not_in_load_avg",
+      "correlation": 0.908
+    },
+    {
+      "feature_1": "pslist.avg_threads",
+      "feature_2": "dlllist.avg_dlls_per_proc",
+      "correlation": 0.9055
+    },
+    {
+      "feature_1": "svcscan.nservices",
+      "feature_2": "svcscan.kernel_drivers",
+      "correlation": 0.8811
+    },
+    {
+      "feature_1": "ldrmodules.not_in_load",
+      "feature_2": "dlllist.ndlls",
+      "correlation": 0.8772
+    },
+    {
+      "feature_1": "handles.nthread",
+      "feature_2": "handles.nsemaphore",
+      "correlation": 0.8702
+    },
+    {
+      "feature_1": "handles.nthread",
+      "feature_2": "dlllist.avg_dlls_per_proc",
+      "correlation": 0.87
+    },
+    {
+      "feature_1": "svcscan.process_services",
+      "feature_2": "dlllist.avg_dlls_per_proc",
+      "correlation": 0.8617
+    },
+    {
+      "feature_1": "handles.nevent",
+      "feature_2": "dlllist.avg_dlls_per_proc",
+      "correlation": 0.8557
+    }
+  ],
+  "feature_selection": {
+    "selection_results": [
+      {
+        "k": 1,
+        "accuracy": 99.7867,
+        "f1": 99.7866
+      },
+      {
+        "k": 2,
+        "accuracy": 99.8294,
+        "f1": 99.8293
+      },
+      {
+        "k": 3,
+        "accuracy": 99.8976,
+        "f1": 99.8976
+      },
+      {
+        "k": 5,
+        "accuracy": 99.8976,
+        "f1": 99.8976
+      },
+      {
+        "k": 7,
+        "accuracy": 99.9659,
+        "f1": 99.9659
+      },
+      {
+        "k": 10,
+        "accuracy": 99.9744,
+        "f1": 99.9744
+      },
+      {
+        "k": 15,
+        "accuracy": 100.0,
+        "f1": 100.0
+      },
+      {
+        "k": 20,
+        "accuracy": 99.9915,
+        "f1": 99.9915
+      },
+      {
+        "k": 25,
+        "accuracy": 100.0,
+        "f1": 100.0
+      },
+      {
+        "k": 30,
+        "accuracy": 100.0,
+        "f1": 100.0
+      },
+      {
+        "k": 40,
+        "accuracy": 100.0,
+        "f1": 100.0
+      },
+      {
+        "k": 55,
+        "accuracy": 100.0,
+        "f1": 100.0
+      }
+    ],
+    "min_k_for_99pct": 1
+  }
+}
